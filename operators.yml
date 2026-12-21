@@ -1,10 +1,10 @@
 # PostScript operator vocabulary -- extracted from the PostScript Language
-# Guide (claricle/postscript-guide), docs/commands/references/*.adoc.
+# Guide (eikogram/eikogram-postscript-guide), docs/commands/references/*.adoc.
 #
 # 164 operators. `level` is the guide's stated introduction level
 # ("Level N" = available in Level N and later); `level_source` records how
 # each level was derived. Consumed as REGISTRY METADATA per the
-# level-gating decision in claricle/postscript#4 -- the grammar
+# level-gating decision in eikogram/eikogram-postscript-ruby#4 -- the grammar
 # (postscript.parg) stays level-agnostic. One exception noted inline:
 # the font operators' pages state no level; Level 1 is inferred per
 # levels/comparison.adoc ("Fonts: Single-byte" under Level 1).

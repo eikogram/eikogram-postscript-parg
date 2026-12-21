@@ -14,14 +14,14 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v6
-      # Match claricle/postscript's grammar.yml Ruby series.
+      # Match eikogram/eikogram-postscript-ruby's grammar.yml Ruby series.
       - uses: ruby/setup-ruby@v1
         with:
           ruby-version: '3.4'
       # Pinned to the compiler that built the committed artifact (its
       # envelope records compiler_version) — a floating install breaks the
       # payload-parity check on every parsanol patch release. Mirrors
-      # etassia-grammar's CI contract and claricle/postscript's grammar.yml.
+      # etassia-grammar's CI contract and eikogram/eikogram-postscript-ruby's grammar.yml.
       - run: gem install parsanol --no-document -v "$(ruby -rjson -e 'print JSON.parse(File.read("postscript.json"))["compiler_version"]')"
       - name: Verify artifact with supported reader
         run: |
