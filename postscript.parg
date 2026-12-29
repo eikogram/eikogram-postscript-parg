@@ -21,14 +21,13 @@ grammar PostScript version "0.1.0" {
   ## lists NUL HT LF FF CR SPACE; VT is included to match the lexer).
   ws = 1*( %x00 / %x09 / %x0A / %x0B / %x0C / %x0D / %x20 )
 
-  ## Comment: "%" to end of line (guide: docs/syntax/tokens.adoc). Only LF
-  ## ends it, as in the lexer; a lone CR is part of the comment.
-  comment = "%" 0*( !%x0A ANY )
+  ## Comment: "%" to end of line (guide: docs/syntax/tokens.adoc).
+  ## Leave CR, LF, or CRLF for ws.
+  comment = "%" 0*( !(%x0D / %x0A) ANY )
 
   ## DSC comment: "%%" line -- captured distinctly by the lexer
   ## (document structuring conventions; passes through to the model).
-  ## Only LF ends it, as for comment.
-  dsc_comment = "%%" 0*( !%x0A ANY )
+  dsc_comment = "%%" 0*( !(%x0D / %x0A) ANY )
 
   ## Objects (guide: docs/syntax/objects.adoc). Every object is captured
   ## under the name of its rule.
@@ -154,7 +153,9 @@ grammar PostScript version "0.1.0" {
     capture "[1 2]" { open: "[" close: "]" }
     capture "<< /A 1 >>" { open: "<<" close: ">>" }
     capture "{ %%Page: 1\n }" { dsc: "%%Page: 1" }
-    capture "%%A\rB\n1" { dsc: "%%A\rB" }
+    capture "%%A\rB\n1" { dsc: "%%A" name: "B" integer: "1" }
+    capture "% comment\r1 pop\r" { integer: "1" name: "pop" }
+    capture "%%Page: 1\r\n2 pop" { dsc: "%%Page: 1" integer: "2" }
     capture "\\Name" { literal_name: "\\Name" }
     capture "// x" { literal_name: "/" }
   }
