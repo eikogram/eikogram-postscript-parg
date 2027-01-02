@@ -17,7 +17,7 @@ jobs:
       # Match eikogram/eikogram-ps-ruby's grammar.yml Ruby series.
       - uses: ruby/setup-ruby@v1
         with:
-          ruby-version: '3.4'
+          ruby-version: "4.1"
       # Pinned to the compiler that built the committed artifact (its
       # envelope records compiler_version) — a floating install breaks the
       # payload-parity check on every parsanol patch release. Mirrors
